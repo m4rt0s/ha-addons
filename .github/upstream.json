@@ -31,6 +31,22 @@
         "Upstream Nutify releases are pre-releases (public testing): read the notes for breaking changes (0.3.0 needed a clean database).",
         "The Ingress front (`rootfs/nginx-ingress.conf`) rewrites paths in Nutify's minified JavaScript: after merging, open the app from the sidebar and check the login, a page change and the live charts."
       ]
+    },
+    {
+      "name": "ytgate",
+      "dir": "ytgate",
+      "upstream": "m4rt0s/ytgate",
+      "include_prereleases": false,
+      "image": "ghcr.io/m4rt0s/ytgate",
+      "tags": ["{v}"],
+      "bump": [
+        {"file": "Dockerfile", "regex": "(ARG YTGATE_VERSION=)(\\d+\\.\\d+\\.\\d+)"}
+      ],
+      "changelog_lang": "es",
+      "review": [
+        "Read the release notes for new environment variables or options that should be exposed in `config.yaml` and `run.sh`.",
+        "After merging, update the app in Home Assistant and check the log, the sidebar panel and that YouTube still goes out by relay."
+      ]
     }
   ]
 }

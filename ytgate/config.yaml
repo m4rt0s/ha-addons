@@ -1,0 +1,29 @@
+name: "YTGate"
+version: "1.0.1"
+slug: "ytgate"
+description: "YouTube de toda la casa por otro país, sin instalar nada en los dispositivos: relays SNI de un Smart DNS con VPN WireGuard (Proton o NordVPN) de reserva. · YouTube for the whole LAN through another country: Smart DNS SNI relays with a WireGuard VPN (Proton or NordVPN) as fallback."
+url: "https://github.com/m4rt0s/ytgate"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ports:
+  80/tcp: 80
+  443/tcp: 443
+ports_description:
+  80/tcp: "YouTube HTTP proxy and web UI (must stay on 80)"
+  443/tcp: "YouTube TLS proxy by SNI (must stay on 443)"
+ingress: true
+ingress_port: 8099
+panel_icon: "mdi:youtube"
+panel_title: "YTGate"
+webui: "http://[HOST]:[PORT:80]/"
+watchdog: "http://[HOST]:[PORT:80]/api/state"
+options:
+  relay_doh: ""
+  relay_countries: ""
+schema:
+  relay_doh: password?
+  relay_countries: str?

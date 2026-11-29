@@ -36,11 +36,33 @@ def latest_release(repo, prereleases):
 
 
 def tag_exists(image, tag):
+    if image.startswith("ghcr.io/"):
+        return ghcr_tag_exists(image.removeprefix("ghcr.io/"), tag)
     url = f"https://hub.docker.com/v2/repositories/{image}/tags/{tag}"
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
             return r.status == 200
     except urllib.error.HTTPError:
+        return False
+
+
+def ghcr_tag_exists(repo, tag):
+    """Public GHCR images: anonymous pull token, then HEAD the manifest."""
+    try:
+        with urllib.request.urlopen(f"https://ghcr.io/token?scope=repository:{repo}:pull", timeout=30) as r:
+            token = json.load(r)["token"]
+        req = urllib.request.Request(f"https://ghcr.io/v2/{repo}/manifests/{tag}", method="HEAD", headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": ", ".join([
+                "application/vnd.oci.image.index.v1+json",
+                "application/vnd.docker.distribution.manifest.list.v2+json",
+                "application/vnd.oci.image.manifest.v1+json",
+                "application/vnd.docker.distribution.manifest.v2+json",
+            ]),
+        })
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200
+    except (urllib.error.HTTPError, urllib.error.URLError, KeyError, ValueError):
         return False
 
 

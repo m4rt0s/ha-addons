@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Only check this app (pypowerwall-server or nutify)"
+        description: "Only check this app (pypowerwall-server, nutify or ytgate)"
         required: false
       force:
         description: "Open the PR even if one for that version was already closed"

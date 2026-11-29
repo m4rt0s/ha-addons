@@ -1,0 +1,10 @@
+configuration:
+  relay_doh:
+    name: "Relays · Smart DNS DoH"
+    description: "DNS-over-HTTPS URL (RFC 8484) of your Smart DNS profile, e.g. https://dns.nextdns.io/<profile>. YTGate asks it every 10 minutes and uses the addresses it returns as relays. Empty: only relays added by hand in the web UI."
+  relay_countries:
+    name: "Relays · Accepted countries"
+    description: "YouTube regions accepted for a relay, comma-separated. Empty: US,AL (YouTube says US when you are in Albania)."
+network:
+  80/tcp: "YouTube HTTP proxy and web UI (must stay on 80)"
+  443/tcp: "YouTube TLS proxy by SNI (must stay on 443)"
