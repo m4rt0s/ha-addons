@@ -1,7 +1,7 @@
 name: "YTGate"
-version: "1.1.0"
+version: "2.0.0"
 slug: "ytgate"
-description: "YouTube de toda la casa por otro país, sin instalar nada en los dispositivos: relays SNI de un Smart DNS con VPN WireGuard (Proton o NordVPN) de reserva. · YouTube for the whole LAN through another country: Smart DNS SNI relays with a WireGuard VPN (Proton or NordVPN) as fallback."
+description: "YouTube de toda la casa por otro país, sin instalar nada en los dispositivos: relays SNI de un Smart DNS con NordVPN (WireGuard) de reserva. · YouTube for the whole LAN through another country: Smart DNS SNI relays with NordVPN (WireGuard) as fallback."
 url: "https://github.com/m4rt0s/ytgate"
 arch:
   - amd64

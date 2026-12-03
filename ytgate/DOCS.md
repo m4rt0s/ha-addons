@@ -20,16 +20,16 @@ ordenadores. Es [YTGate](https://github.com/m4rt0s/ytgate) empaquetado como app 
 3. Prefiere un **relay SNI**: los servidores de un Smart DNS que reenvían YouTube desde el país elegido. Comprueba cada 30 s
    que responden con el certificado de Google y cada 10 minutos mide velocidad, país de YouTube y CAPTCHA.
    Usa un solo relay para toda la casa y solo cambia a uno más rápido cuando nadie está viendo nada.
-4. Si no queda ningún relay usable, levanta la **VPN** (Proton VPN o NordVPN) en espacio de usuario. Mientras un relay
+4. Si no queda ningún relay usable, levanta **NordVPN** (WireGuard) en espacio de usuario. Mientras un relay
    funciona, la VPN queda en reserva, salvo que actives «Mantener la VPN conectada».
-5. Guarda su estado (sesión de Proton, token de NordVPN, relays manuales, estadísticas) en `/data`, que se conserva al actualizar.
+5. Guarda su estado (token de NordVPN, relays manuales, ajustes de AdGuard, estadísticas) en `/data`, que se conserva al actualizar.
 
 ## Requisitos
 
 - **Puertos 80 y 443 del host libres.** No pueden ser otros: los dispositivos se conectan a YouTube en esos puertos.
   Si ya usas el 80 o el 443 (por ejemplo, con NGINX Proxy Manager), esta app no puede arrancar en el mismo host.
 - Un servidor DNS en la LAN donde puedas crear **reescrituras** (AdGuard Home, Pi-hole, el router…).
-- Al menos una salida: un perfil de **Smart DNS** con URL DoH (por ejemplo NextDNS), o una cuenta de **Proton VPN** o **NordVPN**.
+- Al menos una salida: un perfil de **Smart DNS** con URL DoH (por ejemplo NextDNS) o una cuenta de **NordVPN**.
 - **No la ejecutes a la vez que otra instancia de YTGate** que use las mismas reescrituras.
 
 ## Primeros pasos
@@ -39,9 +39,9 @@ ordenadores. Es [YTGate](https://github.com/m4rt0s/ytgate) empaquetado como app 
 2. Pulsa **Guardar** e **Iniciar**. Activa *Iniciar en el arranque* y *Watchdog*.
 3. Abre el panel **YTGate** de la barra lateral:
    - Pestaña **Relays**: comprueba que aparecen relays sanos.
-   - Pestaña **VPN** (opcional): elige proveedor e inicia sesión en Proton VPN o pega tu token de NordVPN
-     (Nord Account → NordVPN → Configuración manual).
-4. Crea las reescrituras DNS de la tabla siguiente apuntando a la **IP de Home Assistant**.
+   - Pestaña **VPN** (opcional): pega tu token de NordVPN (Nord Account → NordVPN → Configuración manual).
+4. Crea las reescrituras DNS apuntando a la **IP de Home Assistant**: a mano con la tabla siguiente o, si usas
+   AdGuard Home, desde la pestaña **Servidor DNS** (ver más abajo).
 5. Prueba desde un dispositivo de la LAN: la pestaña **Ahora** debe mostrar tráfico «Por relay».
 
 ## Reescrituras DNS
@@ -60,6 +60,15 @@ Apunta estos ocho nombres a la IP de Home Assistant:
 | `*.ggpht.com` | Avatares y banners de canales | Directo |
 
 `*.youtube.com` no cubre `youtube.com`: hacen falta las dos.
+
+## Pestaña Servidor DNS
+
+- **AdGuard Home**: con la dirección, el usuario y la contraseña de AdGuard Home, YTGate crea en «Reescrituras DNS»
+  cada dominio de YouTube y sus subdominios, los repone si alguien los cambia y los quita al desactivarlo.
+  En esta app **escribe en «IP de YTGate» la IP de Home Assistant**: si la dejas vacía, YTGate pondría la IP interna
+  del contenedor, que los dispositivos no alcanzan.
+- **AdGuard DNS** (el servicio en la nube): con una API key, YTGate escribe el relay activo en las reglas de uno de
+  tus servidores DNS, para que los móviles fuera de casa salgan por el mismo relay que la casa.
 
 ## Opciones
 
@@ -87,4 +96,4 @@ La web no tiene login: no expongas los puertos 80 y 443 a Internet.
 - **Aparece un CAPTCHA de Google en la VPN**: las IPs de los proveedores de VPN son compartidas. Los relays con CAPTCHA se descartan solos.
 - **Relays a 0**: comprueba la URL de `relay_doh` y que el perfil de Smart DNS tiene YouTube activado.
 
-YTGate habla con las API de Proton y NordVPN como sus propios clientes. Úsala con tus cuentas y dentro de las condiciones de cada proveedor.
+YTGate habla con la API de NordVPN como sus propios clientes. Úsala con tu cuenta y dentro de las condiciones de NordVPN.
