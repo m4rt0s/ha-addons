@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.18.1
+
+- Añade una opción para usar los acumulados de energía de Tesla Cloud con la conexión local. Requiere autenticación en Tesla y viene desactivada.
+
 ## 0.18.0
 
 - Actualiza pypowerwall-server a la versión **0.18.0** de upstream. Notas de la versión: https://github.com/jasonacox/pypowerwall-server/releases/tag/v0.18.0

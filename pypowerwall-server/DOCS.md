@@ -78,6 +78,16 @@ la app se comporta como siempre. Las específicas de MQTT solo se aplican si `mq
   texto · por defecto: `Powerwall`  
   Nombre que se verá en Home Assistant y en la consola. Por defecto de la app: Default Gateway; aquí: Powerwall.
 
+### Acumulados de Tesla Cloud
+
+El ajuste opcional `cloud_energy` usa los totales históricos de Tesla Cloud para los acumulados de energía. La potencia, la tensión y la corriente siguen leyéndose en local. Los acumulados de Cloud se consultan cada hora.
+
+1. Con acceso administrativo a Docker en HA OS, abre el proceso de autenticación dentro del complemento en ejecución. Para usar una app registrada en Tesla Developer, ejecuta `docker exec -it -w /data <contenedor-del-complemento> python3 -m pypowerwall setup -fleetapi`. Autoriza el permiso de lectura de la instalación (`energy_device_data`) para este complemento. Conserva el archivo `.pypowerwall.fleetapi` en `/data`. También se admite la autenticación clásica con `setup` y su archivo `.pypowerwall.auth`.
+2. Introduce el mismo correo en `cloud_email`. Si tu cuenta tiene varias instalaciones, indica el ID de la Powerwall en `cloud_site_id`.
+3. Activa `cloud_energy`, guarda y reinicia el complemento. Consulta `/health` para ver el estado de Tesla Cloud y `/api/meters/aggregates` para comprobar `cloud_energy_active`.
+
+Al aplicar por primera vez los totales de Cloud, un contador puede bajar respecto al último valor local. Revisa las estadísticas de Energía en Home Assistant tras activarlo.
+
 ### Rendimiento
 
 - **`cache_expire`** · Intervalo de consulta (s)  

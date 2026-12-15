@@ -11,6 +11,15 @@ configuration:
   gateway_name:
     name: "Conexión · Nombre del dispositivo"
     description: "Nombre que se verá en Home Assistant y en la consola. Por defecto de la app: Default Gateway; aquí: Powerwall."
+  cloud_energy:
+    name: "Tesla Cloud · Acumulados de energía"
+    description: "Usa los acumulados de Tesla Cloud y mantiene la lectura de potencia en local. Desactivado por defecto."
+  cloud_email:
+    name: "Tesla Cloud · Correo de la cuenta"
+    description: "Correo utilizado al crear los archivos de autenticación de Tesla Cloud."
+  cloud_site_id:
+    name: "Tesla Cloud · ID de la instalación"
+    description: "Selecciona la instalación si hay varias en la cuenta. Déjalo vacío si solo tienes una."
   mqtt_host:
     name: "MQTT · Servidor MQTT"
     description: "Host del broker (por ejemplo core-mosquitto). Vacío = MQTT desactivado, que es el valor por defecto."

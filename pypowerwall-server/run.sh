@@ -13,14 +13,33 @@ export PW_HOST="$(get pw_host)"
 export PW_GW_PWD="$(get pw_gw_pwd)"
 export PW_TIMEZONE="$(get timezone)"
 
+# Add Tesla Cloud credentials to the local gateway only when the overlay is enabled.
+if [ "$(get cloud_energy)" = "true" ]; then
+  CLOUD_EMAIL="$(get cloud_email)"
+  if [ -z "$CLOUD_EMAIL" ] || { [ ! -s /data/.pypowerwall.fleetapi ] && [ ! -s /data/.pypowerwall.auth ]; }; then
+    echo "AVISO: cloud_energy requiere cloud_email y un archivo de autenticación de Tesla en /data. Se mantienen los acumulados locales."
+  else
+    export PW_CLOUD_ENERGY=yes
+    export PW_EMAIL="$CLOUD_EMAIL"
+    export PW_AUTH_PATH=/data
+    CLOUD_SITE_ID="$(get cloud_site_id)"
+    if [ -n "$CLOUD_SITE_ID" ]; then
+      export PW_SITEID="$CLOUD_SITE_ID"
+    fi
+  fi
+fi
+
 # Single-gateway mode hardcodes the name "Default Gateway"; PW_GATEWAYS lets us set it.
 # The id stays "default" so MQTT topics, entity ids and legacy endpoints do not change.
 GW_NAME="$(get gateway_name)"
 if [ -n "$GW_NAME" ]; then
   PW_GATEWAYS="$(python3 - "$GW_NAME" <<'PY'
 import json, os, sys
-print(json.dumps([{"id": "default", "name": sys.argv[1], "host": os.environ["PW_HOST"],
-                   "gw_pwd": os.environ["PW_GW_PWD"], "timezone": os.environ["PW_TIMEZONE"]}]))
+gateway = {"id": "default", "name": sys.argv[1], "host": os.environ["PW_HOST"],
+           "gw_pwd": os.environ["PW_GW_PWD"], "timezone": os.environ["PW_TIMEZONE"]}
+if os.environ.get("PW_CLOUD_ENERGY") == "yes":
+    gateway.update(email=os.environ["PW_EMAIL"], authpath=os.environ["PW_AUTH_PATH"])
+print(json.dumps([gateway]))
 PY
 )"
   export PW_GATEWAYS

@@ -11,6 +11,15 @@ configuration:
   gateway_name:
     name: "Conexión · Device name"
     description: "Name shown in Home Assistant and the console. App default: Default Gateway; here: Powerwall."
+  cloud_energy:
+    name: "Tesla Cloud · Lifetime energy counters"
+    description: "Use Tesla Cloud totals for lifetime energy while keeping live power local. Disabled by default."
+  cloud_email:
+    name: "Tesla Cloud · Account email"
+    description: "Email used when creating the Tesla Cloud authentication files."
+  cloud_site_id:
+    name: "Tesla Cloud · Energy site ID"
+    description: "Selects the energy site on an account with several sites. Leave blank for a single site."
   mqtt_host:
     name: "MQTT · MQTT broker"
     description: "Broker host (e.g. core-mosquitto). Empty = MQTT disabled (default)."
