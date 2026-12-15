@@ -1,5 +1,5 @@
 name: "PyPowerwall Server"
-version: "0.18.0"
+version: "0.18.1"
 slug: "pypowerwall_server"
 description: "Datos en tiempo real y en local de tu Tesla Powerwall en Home Assistant: potencias, batería, red, solar, historial, consola web y MQTT con autodescubrimiento. · Local real-time data from your Tesla Powerwall: power flows, battery, grid, solar, history, web console and MQTT discovery."
 url: "https://github.com/jasonacox/pypowerwall-server"
@@ -25,6 +25,9 @@ options:
   pw_gw_pwd: ""
   timezone: "Europe/Madrid"
   gateway_name: "Powerwall"
+  cloud_energy: false
+  cloud_email: ""
+  cloud_site_id: ""
   cache_expire: 5
   timeout: 10
   cache_ttl: 30
@@ -68,6 +71,9 @@ schema:
   pw_gw_pwd: password
   timezone: str
   gateway_name: str?
+  cloud_energy: bool?
+  cloud_email: str?
+  cloud_site_id: str?
   cache_expire: int(1,300)?
   timeout: int(1,120)?
   cache_ttl: int(1,3600)?
