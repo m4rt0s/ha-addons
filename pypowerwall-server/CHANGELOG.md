@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 0.19.0
+
+- Actualiza pypowerwall-server a la versión **0.19.0** de upstream. Notas de la versión: https://github.com/jasonacox/pypowerwall-server/releases/tag/v0.19.0
+
 ## 0.18.2
 
 - Actualiza pypowerwall-server a la versión **0.18.2** de upstream. Notas de la versión: https://github.com/jasonacox/pypowerwall-server/releases/tag/v0.18.2
